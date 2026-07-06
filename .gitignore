@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.local-browsers/
+.features-gen/
+src/steps/generated.steps.ts
+.env

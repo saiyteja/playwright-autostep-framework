@@ -1,0 +1,23 @@
+{
+  "name": "playwright_automation_bdd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "pretest": "node scripts/generateSteps.js && npx bddgen",
+  "test": "npx playwright test",
+  "smoke": "npx playwright test --grep @smoke",
+  "ui": "npx playwright test --ui"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.0",
+    "playwright-bdd": "^9.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

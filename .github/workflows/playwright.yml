@@ -1,0 +1,46 @@
+name: Playwright BDD Automation Runner
+
+# Choose when you want the pipeline to wake up and run
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  automation-tests:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest # Launches a clean, cloud-hosted Linux computer
+
+    steps:
+    # 1. Download your automation code onto the cloud computer
+    - name: Checkout Code Repository
+      uses: actions/checkout@v4
+
+    # 2. Install Node.js environment
+    - name: Setup Node.js Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: 'npm' # Caches your node_modules so runs are fast!
+
+    # 3. Clean install your project dependencies
+    - name: Install Project Dependencies
+      run: npm ci
+
+    # 4. Download the headless browser engines needed for Playwright
+    - name: Install Playwright Browsers & Linux OS Dependencies
+      run: npx playwright install --with-deps chromium
+
+    # 5. Execute your tests! (This triggers pretest scripts automatically)
+    - name: Execute Playwright BDD Tests
+      run: npm test
+
+    # 6. Grab the HTML execution report even if the tests failed
+    - name: Upload Test Report Artifacts
+      if: always() # Guarantees this step runs even if a test assertion fails
+      uses: actions/upload-artifact@v4 # 👈 Added this line to fix the error!
+      with:
+        name: playwright-execution-report
+        path: playwright-report/
+        retention-days: 30 # Kept in your history for 30 days
